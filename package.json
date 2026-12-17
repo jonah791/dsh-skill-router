@@ -1,0 +1,39 @@
+{
+  "name": "dsh-skill-router",
+  "version": "0.1.0",
+  "description": "紧凑技能索引 + 域展开（取代官方 54 KB 全量技能目录）：注册同名 `skill` 工具遮蔽官方 @deepseek-ai/dsh-tool-skill 的目录发布（交棒点：ctx.tools.get('skill', agent) 不再等于它的定义），改发一条约 1 KB 的域索引；新增 `skill_index(domain)` 按需展开某域。官方包零改动。",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "README.md"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-agent": ">=0.1.0-rc.6",
+    "@deepseek-ai/dsh-llm": ">=0.1.0-rc.6",
+    "@deepseek-ai/dsh-session": ">=0.1.0-rc.6",
+    "@deepseek-ai/dsh-skill": ">=0.1.0-rc.6",
+    "@deepseek-ai/dsh-tools": ">=0.1.0-rc.6",
+    "@deepseek-ai/dsh-working-directory": ">=0.1.0-rc.6",
+    "@deepseek-ai/schemastery": "^3.18.1-rc.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsc -p tsconfig.json && node --test \"tests/*.test.mjs\""
+  }
+}
